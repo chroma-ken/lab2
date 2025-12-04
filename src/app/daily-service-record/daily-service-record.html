@@ -1,0 +1,143 @@
+<div class="container my-4">
+
+  <div class="row">
+    <!-- FORM SECTION -->
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow-sm">
+        
+        <h4 class="mb-3">{{ title() }}</h4>
+        <hr>
+
+        <div class="mb-3">
+          <label class="form-label">Date of Treatment</label>
+          <input type="date"
+                 class="form-control"
+                 [value]="date()"
+                 (input)="date.set($any($event.target).value)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Patient Name</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="patientName()"
+                 (input)="patientName.set($any($event.target).value)"
+                 placeholder="Full name of the patient">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Age</label>
+          <input type="number"
+                 class="form-control"
+                 [value]="patientAge()"
+                 (input)="patientAge.set($any($event.target).valueAsNumber)"
+                 placeholder="Patient age">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="gender()"
+                 (input)="gender.set($any($event.target).value)"
+                 placeholder="Male / Female / Other">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Sickness Diagnosed</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="sicknessDiagnosed()"
+                 (input)="sicknessDiagnosed.set($any($event.target).value)"
+                 placeholder="Illness or medical condition">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Treatment Provided</label>
+          <textarea class="form-control"
+                    rows="3"
+                    [value]="treatmentProvided()"
+                    (input)="treatmentProvided.set($any($event.target).value)"
+                    placeholder="Medicine or treatment given"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Attending Physician</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="attendingPhysician()"
+                 (input)="attendingPhysician.set($any($event.target).value)"
+                 placeholder="Name of attending nurse/doctor">
+        </div>
+
+        <button (click)="addRecord()"
+                class="btn btn-primary w-100">
+          {{ editingId() ? 'Update Record' : 'Add Record' }}
+        </button>
+
+      </div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="col-md-8">
+      <div class="card p-3 shadow-sm">
+
+        <h4 class="mb-3">Daily Service Records</h4>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Sickness</th>
+                <th>Treatment</th>
+                <th>Physician</th>
+                <th style="width: 120px;">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let patient of patients">
+                <td>{{ patient.date }}</td>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.gender }}</td>
+                <td>{{ patient.sickness }}</td>
+                <td>{{ patient.treatment }}</td>
+                <td>{{ patient.physician }}</td>
+
+                <td>
+                  <button class="btn btn-warning btn-sm me-1"
+                    (click)="editReport(
+                        patient.id,
+                        patient.date,
+                        patient.name,
+                        patient.age,
+                        patient.gender,
+                        patient.sickness,
+                        patient.treatment,
+                        patient.physician
+                      )">
+                    Edit
+                  </button>
+
+                  <button class="btn btn-danger btn-sm" (click)="deleteRecord(patient.id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <router-outlet/>
+
+</div>

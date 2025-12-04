@@ -1,0 +1,102 @@
+<div class="container my-4">
+
+  <div class="row">
+    <!-- FORM SECTION -->
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow-sm">
+        
+        <h4 class="mb-3">Water Analysis Record</h4>
+        <hr>
+
+        <div class="mb-3">
+          <label class="form-label">Date of Analysis</label>
+          <input type="date"
+                 class="form-control"
+                 [value]="date()"
+                 (input)="date.set($any($event.target).value)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Source Address</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="sourceAddress()"
+                 (input)="sourceAddress.set($any($event.target).value)"
+                 placeholder="Location of water source">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Water Status</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="waterStatus()"
+                 (input)="waterStatus.set($any($event.target).value)"
+                 placeholder="e.g., Safe, Contaminated">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Remarks</label>
+          <textarea class="form-control"
+                    rows="3"
+                    [value]="remarks()"
+                    (input)="remarks.set($any($event.target).value)"
+                    placeholder="Additional notes"></textarea>
+        </div>
+
+        <button (click)="addRecord()"
+                class="btn btn-primary w-100">
+          {{ editingId() ? 'Update Record' : 'Add Record' }}
+        </button>
+
+      </div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="col-md-8">
+      <div class="card p-3 shadow-sm">
+
+        <h4 class="mb-3">Water Analysis Records</h4>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Source Address</th>
+                <th>Status</th>
+                <th>Remarks</th>
+                <th style="width: 120px;">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let record of water">
+                <td>{{ record.date }}</td>
+                <td>{{ record.sourceAddress }}</td>
+                <td>{{ record.waterStatus }}</td>
+                <td>{{ record.remarks }}</td>
+
+                <td>
+                  <button class="btn btn-warning btn-sm me-1"
+                          (click)="editReport(record.id, record.date, record.sourceAddress, record.waterStatus, record.remarks)">
+                    Edit
+                  </button>
+
+                  <button class="btn btn-danger btn-sm"
+                          (click)="deleteRecord(record.id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <router-outlet/>
+
+</div>

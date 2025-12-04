@@ -1,0 +1,143 @@
+<div class="container my-4">
+
+  <div class="row">
+    <!-- FORM SECTION -->
+    <div class="col-md-4 mb-4">
+      <div class="card p-3 shadow-sm">
+        
+        <h4 class="mb-3">Rabies Case Management</h4>
+        <hr>
+
+        <div class="mb-3">
+          <label class="form-label">Date</label>
+          <input type="date"
+                 class="form-control"
+                 [value]="date()"
+                 (input)="date.set($any($event.target).value)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Patient Name</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="patientName()"
+                 (input)="patientName.set($any($event.target).value)"
+                 placeholder="Full name of the patient">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Age</label>
+          <input type="number"
+                 class="form-control"
+                 [value]="patientAge()"
+                 (input)="patientAge.set($any($event.target).valueAsNumber)"
+                 placeholder="Patient age">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Gender</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="gender()"
+                 (input)="gender.set($any($event.target).value)"
+                 placeholder="Male / Female / Other">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Animal Type</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="animalType()"
+                 (input)="animalType.set($any($event.target).value)"
+                 placeholder="Dog / Cat / Other">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Rabies Status</label>
+          <input type="text"
+                 class="form-control"
+                 [value]="rabiesStatus()"
+                 (input)="rabiesStatus.set($any($event.target).value)"
+                 placeholder="Positive / Negative / Suspected">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Treatment Given</label>
+          <textarea class="form-control"
+                    rows="3"
+                    [value]="treatmentGiven()"
+                    (input)="treatmentGiven.set($any($event.target).value)"
+                    placeholder="Treatment administered"></textarea>
+        </div>
+
+        <button (click)="addRecord()"
+                class="btn btn-primary w-100">
+          {{ editingId() ? 'Update Record' : 'Add Record' }}
+        </button>
+
+      </div>
+    </div>
+
+    <!-- TABLE SECTION -->
+    <div class="col-md-8">
+      <div class="card p-3 shadow-sm">
+
+        <h4 class="mb-3">Rabies Cases</h4>
+
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Date</th>
+                <th>Patient Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Animal Type</th>
+                <th>Rabies Status</th>
+                <th>Treatment</th>
+                <th style="width: 120px;">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr *ngFor="let patient of rabies">
+                <td>{{ patient.date }}</td>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.age }}</td>
+                <td>{{ patient.gender }}</td>
+                <td>{{ patient.type }}</td>
+                <td>{{ patient.rabies }}</td>
+                <td>{{ patient.treatment }}</td>
+
+                <td>
+                  <button class="btn btn-warning btn-sm me-1"
+                    (click)="editReport(
+                        patient.id,
+                        patient.date,
+                        patient.name,
+                        patient.age,
+                        patient.gender,
+                        patient.type,
+                        patient.rabies,
+                        patient.treatment
+                      )">
+                    Edit
+                  </button>
+
+                  <button class="btn btn-danger btn-sm" (click)="deleteRecord(patient.id)">
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+
+          </table>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <router-outlet/>
+
+</div>
